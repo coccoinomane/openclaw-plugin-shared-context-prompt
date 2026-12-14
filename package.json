@@ -1,6 +1,6 @@
 {
   "name": "openclaw-plugin-shared-context-prompt",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Share Markdown instructions across OpenClaw agents without copying files into each workspace.",
   "main": "index.js",

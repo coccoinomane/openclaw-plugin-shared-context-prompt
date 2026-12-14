@@ -16,7 +16,7 @@ export function createFeedback(api, send, resolvePolicy) {
     if (!sessionKey || !sessionId || !agentId || !channel || !ctx.senderId || ctx.jobId ||
         ["webchat", "internal", "cli"].includes(channel) || /(^|:)subagent:/i.test(sessionKey) ||
         (ctx.trigger && ctx.trigger !== "user") || (ctx.inputProvenance && ctx.inputProvenance.kind !== "external_user")) return;
-    const read = () => api.runtime.agent.session.getSessionEntry({ agentId, sessionKey, readConsistency: "latest" });
+    const read = () => api.runtime.agent.session.getSessionEntryAsync({ agentId, sessionKey, readConsistency: "latest" });
     const route = routeFor(ctx, await read());
     if (!route) return;
     const key = createHash("sha256").update(JSON.stringify([agentId, sessionKey, sessionId, route])).digest("hex");

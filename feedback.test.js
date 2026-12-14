@@ -14,7 +14,7 @@ function fixture() {
   const api = {
     on: (name, fn) => { hooks[name] = fn; }, logger: { warn() {} },
     runtime: {
-      agent: { session: { getSessionEntry: () => entry } }, config: { current: () => ({}) },
+      agent: { session: { getSessionEntryAsync: async () => entry } }, config: { current: () => ({}) },
       state: { openKeyedStore: () => ({
         registerIfAbsent: async (k, v) => { if (rows.has(k)) return false; rows.set(k, v); return true; },
         register: async (k, v) => rows.set(k, v), delete: async k => rows.delete(k),
@@ -87,10 +87,30 @@ test("skip internal, stale, child, mismatched and denied deliveries", async () =
   assert.equal(rows.size, 0); assert.equal(sent.length, 0);
 });
 
+test("retry after an async session read fails before handoff", async () => {
+  const { handler, api, entry, rows, sent, ctx } = fixture();
+  const requests = [];
+  api.runtime.agent.session.getSessionEntryAsync = async params => {
+    requests.push(params);
+    if (requests.length === 2) throw Error("session unavailable");
+    return entry;
+  };
+  const h = handler();
+  h.enqueue(ctx, "ready"); await h.drain();
+  assert.equal(rows.size, 0);
+  assert.equal(sent.length, 0);
+  h.enqueue(ctx, "ready"); await h.drain();
+  assert.equal(sent.length, 1);
+  assert.equal(requests.length, 4);
+  for (const params of requests) {
+    assert.deepEqual(params, { agentId: ctx.agentId, sessionKey: ctx.sessionKey, readConsistency: "latest" });
+  }
+});
+
 test("release reservation if thread changes before handoff", async () => {
   const { handler, api, entry, route, rows, sent, ctx } = fixture();
   let reads = 0;
-  api.runtime.agent.session.getSessionEntry = () => { if (++reads === 2) route.threadId = "new"; return entry; };
+  api.runtime.agent.session.getSessionEntryAsync = async () => { if (++reads === 2) route.threadId = "new"; return entry; };
   const h = handler(); h.enqueue(ctx, "ready"); await h.drain();
   assert.equal(rows.size, 0); assert.equal(sent.length, 0);
 });

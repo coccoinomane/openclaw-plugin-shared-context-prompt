@@ -11,7 +11,7 @@ Keep team conventions, terminology, and writing guidelines in one Markdown folde
 Requires OpenClaw 2026.12.10 or later.
 
 ```bash
-openclaw plugins install git:github.com/coccoinomane/openclaw-plugin-shared-context-prompt@v0.2.0
+openclaw plugins install git:github.com/coccoinomane/openclaw-plugin-shared-context-prompt@v0.2.1
 openclaw config set plugins.entries.shared-context-prompt.hooks.allowConversationAccess true
 openclaw config set plugins.entries.shared-context-prompt.hooks.allowPromptModification true
 mkdir -p ~/.openclaw/shared/context
