@@ -1,0 +1,34 @@
+{
+  "id": "shared-context-prompt",
+  "name": "Shared Context Prompt",
+  "description": "Injects shared markdown context into the prompt through before_prompt_build.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dir": {
+        "type": "string",
+        "description": "Directory containing markdown files to inject."
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Optional ordered file list. Defaults to all .md files in dir."
+      },
+      "requireSoul": {
+        "type": "boolean",
+        "description": "Only inject when SOUL.md exists in the agent workspace.",
+        "default": true
+      },
+      "feedback": {
+        "type": "string",
+        "description": "Visible feedback message sent once per session."
+      }
+    }
+  }
+}
