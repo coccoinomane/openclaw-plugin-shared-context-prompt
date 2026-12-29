@@ -1,5 +1,8 @@
 # OpenClaw Shared Context Prompt
 
+> [!NOTE]
+> I recommend using [Agent Guidance](https://docs.openclaw.ai/plugins/agent-guidance) instead of this plugin. It ships with OpenClaw and lets you choose which agents receive your shared instructions. After editing a shared file, run `openclaw plugins reload agent-guidance`.
+
 Keep team conventions, terminology, and writing guidelines in one Markdown folder. OpenClaw adds them to each agent’s system prompt.
 
 - Edit a file once. Agents pick up the change on their next turn.
